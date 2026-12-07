@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>手机试玩台 · 滑到停</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f6f0e3'/%3E%3Crect x='9' y='6' width='46' height='52' rx='9' fill='none' stroke='%232e3a3c' stroke-width='3'/%3E%3Cpath d='M32 20c7 9 9 13 9 17a9 9 0 0 1-18 0c0-4 2-8 9-17z' fill='%23c2552b'/%3E%3C/svg%3E">
+<style>
+:root{
+  --paper:#f6f0e3; --ink:#2e3a3c; --ink-soft:#5f6d6e; --ink-faint:#9aa5a3;
+  --ice:#d3e6f0; --ice-deep:#8fb4c6; --ember:#c2552b;
+  --hand:"Kaiti SC","KaiTi","STKaiti","FangSong","Songti SC",serif;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{
+  font-family:var(--hand); color:var(--ink); background:var(--paper);
+  background-image:radial-gradient(rgba(46,58,60,.055) 1px,transparent 1px);
+  background-size:3px 3px;
+  display:flex; overflow:hidden;
+}
+/* ------- 左栏 ------- */
+aside{
+  width:288px; flex:0 0 288px; height:100%; padding:18px 16px 14px;
+  border-right:1.4px solid rgba(46,58,60,.28); display:flex; flex-direction:column; gap:14px;
+  background:linear-gradient(180deg,rgba(255,255,255,.42),rgba(255,255,255,.16));
+  overflow-y:auto;
+}
+h1{margin:0;font-size:25px;letter-spacing:.1em;font-weight:400;transform:rotate(-1deg)}
+h1 small{display:block;font-size:11.5px;letter-spacing:.16em;color:var(--ink-faint);margin-top:5px;transform:rotate(0)}
+.grp{border-top:1px dashed rgba(46,58,60,.25);padding-top:11px}
+.grp b{font-weight:400;font-size:11.5px;letter-spacing:.16em;color:var(--ink-faint);display:block;margin-bottom:8px}
+.item{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;
+  font-family:inherit;font-size:14px;color:inherit;text-align:left;cursor:pointer;
+  border:1.2px solid rgba(46,58,60,.34);border-radius:3px;background:rgba(255,255,255,.42);
+  padding:8px 10px;margin-bottom:7px;transition:border-color .15s,background .15s;
+}
+.item:hover{border-color:rgba(46,58,60,.7)}
+.item.on{border-color:var(--ember);box-shadow:0 0 0 1px var(--ember) inset}
+.item em{font-style:normal;font-size:10.5px;color:var(--ink-faint);letter-spacing:.05em}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{
+  font-family:inherit;font-size:12px;color:var(--ink-soft);cursor:pointer;
+  border:1.2px solid rgba(46,58,60,.3);border-radius:999px;background:transparent;padding:4px 10px;
+}
+.chip.on{border-color:var(--ember);color:var(--ember)}
+.chip:hover{border-color:rgba(46,58,60,.65)}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.btn{
+  font-family:inherit;font-size:13px;color:inherit;cursor:pointer;
+  border:1.2px solid rgba(46,58,60,.4);border-radius:3px;background:rgba(255,255,255,.5);padding:7px 6px;
+}
+.btn:hover{background:rgba(255,255,255,.85)}
+.btn.wide{grid-column:1/-1}
+.btn.primary{border-color:var(--ember);color:var(--ember)}
+.hint{font-size:11.5px;line-height:1.65;color:var(--ink-faint);letter-spacing:.02em}
+.hint b{font-weight:400;color:var(--ink-soft)}
+input[type=file]{display:none}
+/* ------- 舞台 ------- */
+main{flex:1;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.stage{position:relative;transform-origin:center center;display:flex;flex-direction:column;align-items:center}
+.phone{
+  position:relative;background:#1d2426;border-radius:44px;padding:11px;
+  box-shadow:0 26px 60px rgba(46,58,60,.3),0 2px 0 rgba(255,255,255,.5) inset;
+}
+.screen{
+  position:relative;background:#f6f0e3;border-radius:34px;overflow:hidden;
+  box-shadow:0 0 0 1.5px rgba(0,0,0,.55) inset;
+}
+.screen iframe{position:absolute;left:0;right:0;top:30px;height:calc(100% - 30px);width:100%;border:0;display:block;background:#f6f0e3}
+.notch{
+  position:absolute;left:50%;top:0;transform:translateX(-50%);width:120px;height:22px;
+  background:#1d2426;border-radius:0 0 14px 14px;z-index:3;pointer-events:none;
+}
+.statusbar{
+  position:absolute;left:0;right:0;top:0;height:30px;z-index:2;pointer-events:none;
+  display:flex;align-items:center;justify-content:space-between;padding:6px 20px 0;
+  font-family:var(--num,"Georgia",serif);font-size:11.5px;color:#2e3a3c;opacity:.6;letter-spacing:.02em;
+}
+.hudline{
+  margin-top:11px;font-size:11px;letter-spacing:.1em;color:var(--ink-faint);
+  border-bottom:1px dashed rgba(46,58,60,.22);padding:2px 10px 4px;pointer-events:none;white-space:nowrap;
+}
+/* 全屏：只留手机 */
+body.clean aside{display:none}
+body.clean .hudline{opacity:0}
+body.clean main{background:transparent}
+.exit{
+  position:fixed;right:16px;top:14px;z-index:9;display:none;
+  font-family:inherit;font-size:12.5px;color:var(--ink-soft);cursor:pointer;
+  border:1.2px solid rgba(46,58,60,.3);border-radius:999px;background:rgba(255,255,255,.7);padding:5px 13px;
+}
+body.clean .exit{display:block}
+</style>
+</head>
+<body>
+
+<aside>
+  <h1>手机试玩台<small>PHONE TEST BENCH</small></h1>
+
+  <div class="grp">
+    <b>游 戏</b>
+    <div id="list"></div>
+    <button class="item" id="pick" style="border-style:dashed">
+      <span>打开本地 HTML…</span><em>任意文件</em>
+    </button>
+    <input type="file" id="file" accept=".html,.htm">
+  </div>
+
+  <div class="grp">
+    <b>机 型</b>
+    <div class="chips" id="devs"></div>
+  </div>
+
+  <div class="grp">
+    <b>操 作</b>
+    <div class="btns">
+      <button class="btn" id="reload">重新加载</button>
+      <button class="btn" id="rotate">横竖切换</button>
+      <button class="btn" id="newtab">新标签打开</button>
+      <button class="btn" id="clear">清空存档</button>
+      <button class="btn wide primary" id="clean">全屏试玩（Esc 退出）</button>
+    </div>
+  </div>
+
+  <div class="hint">
+    鼠标点击即触摸，拖拽即滑动。<br>
+    <b>快捷键</b> R 重载 · F 全屏 · 1–4 换机型<br>
+    存档与真浏览器分开（同源 localStorage），清档可直接重来。
+  </div>
+</aside>
+
+<main id="main">
+  <div class="stage" id="stage">
+    <div class="phone" id="phone">
+      <div class="notch"></div>
+      <div class="screen" id="screen">
+        <div class="statusbar"><span id="clock">9:41</span><span>▮▮▮ ⌁</span></div>
+        <iframe id="view" title="preview"></iframe>
+      </div>
+    </div>
+    <div class="hudline" id="hud">—</div>
+  </div>
+</main>
+
+<button class="exit" id="exit">退出全屏</button>
+
+<script>
+var GAMES = [
+  { name:"滑到停 v3", note:"当前版本", src:"play/index.html" },
+  { name:"滑到停 v2", note:"历史版本", src:"play/v2.html" },
+  { name:"滑到停 v1", note:"最早版本", src:"play/v1.html" }
+];
+var DEVS = {
+  ip14:  { name:"iPhone 14", w:390, h:844 },
+  se:    { name:"iPhone SE", w:375, h:667 },
+  andr:  { name:"Android",   w:412, h:915 },
+  small: { name:"小屏 360",  w:360, h:640 }
+};
+var dev = "ip14", rotated = false, cur = GAMES[0], curUrl = GAMES[0].src;
+
+var $ = function(id){ return document.getElementById(id); };
+var stage = $("stage"), view = $("view"), phone = $("phone"), screenEl = $("screen"), hud = $("hud");
+
+function buildList(){
+  var h = "";
+  GAMES.forEach(function(g, i){
+    h += '<button class="item' + (g === cur ? " on" : "") + '" data-i="' + i + '">' +
+         '<span>' + g.name + '</span><em>' + g.note + '</em></button>';
+  });
+  $("list").innerHTML = h;
+}
+function buildDevs(){
+  var h = "";
+  for (var k in DEVS){
+    h += '<button class="chip' + (k === dev ? " on" : "") + '" data-d="' + k + '">' + DEVS[k].name + '</button>';
+  }
+  $("devs").innerHTML = h;
+  $("devs").addEventListener("click", function(e){
+    var b = e.target.closest(".chip"); if (!b) return;
+    dev = b.dataset.d; rotated = false;
+    for (var i = 0; i < this.children.length; i++) this.children[i].classList.toggle("on", this.children[i] === b);
+    layout();
+  });
+}
+function layout(){
+  var d = DEVS[dev];
+  var w = rotated ? d.h : d.w, hh = rotated ? d.w : d.h;
+  phone.style.width = (w + 22) + "px";
+  phone.style.height = (hh + 22) + "px";
+  screenEl.style.width = w + "px";
+  screenEl.style.height = hh + "px";
+  screenEl.style.borderRadius = (rotated ? 26 : 34) + "px";
+  fit();
+  hud.textContent = d.name + " · " + w + "×" + hh + (rotated ? " · 横" : " · 竖");
+}
+function fit(){
+  var d = DEVS[dev], w = (rotated ? d.h : d.w) + 22, hh = (rotated ? d.w : d.h) + 22;
+  var availW = $("main").clientWidth - 56, availH = $("main").clientHeight - 112;
+  var s = Math.min(availW / w, availH / hh, 1);
+  stage.style.transform = "scale(" + s.toFixed(4) + ")";
+}
+function openGame(g, url){
+  cur = g; curUrl = url || g.src;
+  view.src = curUrl;
+  buildList();
+  document.title = (g ? g.name : "自定义页面") + " · 手机试玩台";
+}
+$("list").addEventListener("click", function(e){
+  var b = e.target.closest(".item"); if (!b) return;
+  openGame(GAMES[parseInt(b.dataset.i, 10)]);
+});
+$("pick").addEventListener("click", function(){ $("file").click(); });
+$("file").addEventListener("change", function(){
+  var f = this.files && this.files[0]; if (!f) return;
+  var url = URL.createObjectURL(f);
+  openGame({ name:f.name, note:"本地文件", src:url }, url);
+  this.value = "";
+});
+$("reload").addEventListener("click", function(){ view.src = curUrl; });
+$("rotate").addEventListener("click", function(){ rotated = !rotated; layout(); });
+$("newtab").addEventListener("click", function(){ window.open(curUrl, "_blank"); });
+$("clear").addEventListener("click", function(){
+  try {
+    view.contentWindow.localStorage.clear();
+    alert("已清空这个游戏的存档（若页面已跳转，重载后再试一次）。");
+  } catch(e){ alert("清不掉：跨源或浏览器限制。手动在浏览器里清站点数据。"); }
+  view.src = curUrl;
+});
+$("clean").addEventListener("click", function(){ document.body.classList.add("clean"); fit(); });
+$("exit").addEventListener("click", function(){ document.body.classList.remove("clean"); fit(); });
+
+document.addEventListener("keydown", function(e){
+  if (e.key === "Escape"){ document.body.classList.remove("clean"); fit(); }
+  if (e.key === "r" || e.key === "R") view.src = curUrl;
+  if (e.key === "f" || e.key === "F"){ document.body.classList.toggle("clean"); fit(); }
+  var map = { "1":"ip14", "2":"se", "3":"andr", "4":"small" };
+  if (map[e.key]){ dev = map[e.key]; rotated = false; buildDevs(); layout(); }
+});
+window.addEventListener("resize", fit);
+
+(function tick(){
+  var d = new Date();
+  $("clock").textContent = d.getHours() + ":" + ("0" + d.getMinutes()).slice(-2);
+  setTimeout(tick, 15000);
+})();
+
+buildList(); buildDevs(); layout(); openGame(GAMES[0]);
+</script>
+</body>
+</html>

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>滑到停 v3 · 通关性与难度验收</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#f6f0e3;color:#2e3a3c;font-family:"Microsoft YaHei","PingFang SC",sans-serif;padding:34px 40px 26px;width:1080px}
+  .hd{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:1.5px solid #2e3a3c;padding-bottom:11px}
+  .hd h1{font-size:24px;font-weight:600;letter-spacing:2px}
+  .hd .sub{font-size:11.5px;color:#7b8886;letter-spacing:.4px;text-align:right;line-height:1.6}
+  h2{font-size:13px;font-weight:600;letter-spacing:2px;color:#a8401c;margin:22px 0 10px}
+  h2 span{color:#9aa5a3;font-weight:400;letter-spacing:0;margin-left:8px;font-size:11px}
+  .facts{display:grid;grid-template-columns:repeat(4,1fr);border:1.2px solid #cfc6b2;border-radius:3px;overflow:hidden;background:#fbf6ea}
+  .fact{padding:9px 13px;border-right:1px solid #dfd6c2}
+  .fact:last-child{border-right:0}
+  .fact b{display:block;font-size:18px;color:#a8401c;font-weight:600}
+  .fact span{font-size:11px;color:#5f6d6e;display:block;margin-top:2px}
+  .chart{border:1.2px solid #cfc6b2;border-radius:3px;background:#fbf6ea;padding:8px 6px 4px;margin-top:4px}
+  .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:4px}
+  table{width:100%;border-collapse:collapse;font-size:11px}
+  th,td{padding:3.5px 6px;border-bottom:1px solid #e6ddc8;text-align:left}
+  th{font-size:10px;color:#7b8886;letter-spacing:.5px;border-bottom:1px solid #b9ae97}
+  td b{color:#a8401c}
+  tr.cy td{background:#f4e9e3}
+  .names{display:grid;grid-template-columns:repeat(5,1fr);gap:9px}
+  .nm{border:1.3px solid #2e3a3c;border-radius:3px;padding:10px 11px;background:#fbf6ea;position:relative}
+  .nm.pick{border-color:#a8401c;border-width:2px;background:#fdf3ec}
+  .nm .tag{position:absolute;top:-8px;left:9px;background:#a8401c;color:#fbf6ea;font-size:9.5px;padding:1px 5px;border-radius:2px}
+  .nm h3{font-size:14.5px;font-weight:600;letter-spacing:1px;margin:5px 0 4px}
+  .nm p{font-size:10.5px;color:#5f6d6e;line-height:1.6}
+  .nm .why{color:#8d9895;font-size:10px;border-top:1px dashed #d5cbb6;margin-top:6px;padding-top:5px;line-height:1.5}
+  .note{font-size:10.5px;color:#5f6d6e;line-height:1.7;margin-top:8px}
+  .note i{font-style:normal;color:#a8401c}
+  .ft{margin-top:16px;border-top:1px solid #d8cfbb;padding-top:8px;font-size:10px;color:#9aa5a3;display:flex;justify-content:space-between}
+</style></head><body>
+<div class="hd">
+  <h1>滑到停 v3 · 通关性与难度验收</h1>
+  <div class="sub">45 关全量离线穷举 · BFS 逐关复算<br>2026-12-06 · 单文件 HTML 试玩版</div>
+</div>
+
+<div class="facts" style="margin-top:14px">
+  <div class="fact"><b>45 / 45</b><span>每关都被 BFS 证明可解，无死关</span></div>
+  <div class="fact"><b>0 处</b><span>难度掉档（上一版 8 处）</span></div>
+  <div class="fact"><b>3 → 28</b><span>最短步数：第 1 关到第 45 关</span></div>
+  <div class="fact"><b>+0.56</b><span>平均每关上涨的步数</span></div>
+</div>
+
+<h2>难度曲线<span>纵轴＝该关最短解步数；点＝关卡；颜色＝火盆数量；坎＝第 7/20/40 关加难节点</span></h2>
+<div class="chart"><svg width="1000" height="312" viewBox="0 0 1000 312">
+<line x1="46" y1="254.7" x2="962" y2="254.7" stroke="#e3d8c2"/>
+<text x="38" y="258.2" font-size="10" fill="#9aa5a3" text-anchor="end">5</text>
+<line x1="46" y1="212.6" x2="962" y2="212.6" stroke="#e3d8c2"/>
+<text x="38" y="216.1" font-size="10" fill="#9aa5a3" text-anchor="end">10</text>
+<line x1="46" y1="170.4" x2="962" y2="170.4" stroke="#e3d8c2"/>
+<text x="38" y="173.9" font-size="10" fill="#9aa5a3" text-anchor="end">15</text>
+<line x1="46" y1="128.3" x2="962" y2="128.3" stroke="#e3d8c2"/>
+<text x="38" y="131.8" font-size="10" fill="#9aa5a3" text-anchor="end">20</text>
+<line x1="46" y1="86.1" x2="962" y2="86.1" stroke="#e3d8c2"/>
+<text x="38" y="89.6" font-size="10" fill="#9aa5a3" text-anchor="end">25</text>
+<line x1="46" y1="44.0" x2="962" y2="44.0" stroke="#e3d8c2"/>
+<text x="38" y="47.5" font-size="10" fill="#9aa5a3" text-anchor="end">30</text>
+<line x1="46" y1="280" x2="962" y2="280" stroke="#b9ae97"/>
+<text x="46.0" y="296" font-size="10" fill="#9aa5a3" text-anchor="middle">1</text>
+<text x="150.1" y="296" font-size="10" fill="#9aa5a3" text-anchor="middle">6</text>
+<text x="254.2" y="296" font-size="10" fill="#9aa5a3" text-anchor="middle">11</text>
+<text x="358.3" y="296" font-size="10" fill="#9aa5a3" text-anchor="middle">16</text>
+<text x="462.4" y="296" font-size="10" fill="#9aa5a3" text-anchor="middle">21</text>
+<text x="566.5" y="296" font-size="10" fill="#9aa5a3" text-anchor="middle">26</text>
+<text x="670.5" y="296" font-size="10" fill="#9aa5a3" text-anchor="middle">31</text>
+<text x="774.6" y="296" font-size="10" fill="#9aa5a3" text-anchor="middle">36</text>
+<text x="878.7" y="296" font-size="10" fill="#9aa5a3" text-anchor="middle">41</text>
+<text x="980" y="296" font-size="10" fill="#9aa5a3" text-anchor="end">关</text>
+<line x1="347.9" y1="44" x2="347.9" y2="280" stroke="#c9bda4" stroke-dasharray="4 4"/>
+<line x1="660.1" y1="44" x2="660.1" y2="280" stroke="#c9bda4" stroke-dasharray="4 4"/>
+<line x1="46" y1="212.6" x2="962" y2="212.6" stroke="#a8401c" stroke-dasharray="3 5"/>
+<text x="748" y="205.6" font-size="10" fill="#a8401c">v2：15 关手动，平均 10 步、无递增</text>
+<polyline points="46.0,271.6 66.8,263.1 87.6,263.1 108.5,254.7 129.3,254.7 150.1,246.3 170.9,246.3 191.7,237.9 212.5,237.9 233.4,229.4 254.2,229.4 275.0,221.0 295.8,221.0 316.6,212.6 337.5,212.6 358.3,204.1 379.1,204.1 399.9,195.7 420.7,195.7 441.5,187.3 462.4,187.3 483.2,178.9 504.0,170.4 524.8,170.4 545.6,162.0 566.5,162.0 587.3,153.6 608.1,145.1 628.9,136.7 649.7,136.7 670.5,136.7 691.4,119.9 712.2,119.9 733.0,111.4 753.8,111.4 774.6,111.4 795.5,94.6 816.3,94.6 837.1,86.1 857.9,86.1 878.7,77.7 899.5,69.3 920.4,60.9 941.2,60.9 962.0,60.9" fill="none" stroke="#2e3a3c" stroke-width="2"/>
+<circle cx="46.0" cy="271.6" r="4.2" fill="#8fa8a0" stroke="#fbf6ea" stroke-width="1.2"/>
+<text x="52.0" y="264.6" font-size="10.5" fill="#2e3a3c" text-anchor="start">3 步</text>
+<circle cx="66.8" cy="263.1" r="4.2" fill="#8fa8a0" stroke="#fbf6ea" stroke-width="1.2"/>
+<circle cx="87.6" cy="263.1" r="4.2" fill="#8fa8a0" stroke="#fbf6ea" stroke-width="1.2"/>
+<circle cx="108.5" cy="254.7" r="4.2" fill="#5f7f74" stroke="#fbf6ea" stroke-width="1.2"/>
+<circle cx="129.3" cy="254.7" r="4.2" fill="#5f7f74" stroke="#fbf6ea" stroke-width="1.2"/>
+<circle cx="150.1" cy="246.3" r="4.2" fill="#5f7f74" stroke="#fbf6ea" stroke-width="1.2"/>
+<circle cx="170.9" cy="246.3" r="4.2" fill="#5f7f74" stroke="#fbf6ea" stroke-width="1.2"/>
+<text x="170.9" y="237.3" font-size="10.5" fill="#2e3a3c" text-anchor="middle">6 步</text>
+<circle cx="191.7" cy="237.9" r="4.2" fill="#5f7f74" stroke="#fbf6ea" stroke-width="1.2"/>
+<circle cx="212.5" cy="237.9" r="4.2" fill="#b06a3c" stroke="#fbf6ea" stroke-width="1.2"/>
+<circle cx="233.4" cy="229.4" r="4.2" fill="#b06a3c" stroke="#fbf6ea" stroke-width="1.2"/>
+<circle cx="254.2" cy="229.4" r="4.2" fill="#b06a3c" stroke="#fbf6ea" stroke-width="1.2"/>
+<circle cx="275.0" cy="221.0" r="4.2" fill="#b06a3c" stroke="#fbf6ea" stroke-width="1.2"/>
+<circle cx="295.8" cy="221.0" r="4.2" fill="#b06a3c" stroke="#fbf6ea" stroke-width="1.2"/>
+<circle cx="316.6" cy="212.6" r="4.2" fill="#b06a3c" stroke="#fbf6ea" stroke-width="1.2"/>
+<circle cx="337.5" cy="212.6" r="4.2" fill="#b06a3c" stroke="#fbf6ea" stroke-width="1.2"/>
+<circle cx="358.3" cy="204.1" r="4.2" fill="#b06a3c" stroke="#fbf6ea" stroke-width="1.2"/>
+<circle cx="379.1" cy="204.1" r="4.2" fill="#b06a3c" stroke="#fbf6ea" stroke-width="1.2"/>
+<circle cx="399.9" cy="195.7" r="4.2" fill="#b06a3c" stroke="#fbf6ea" stroke-width="1.2"/>
+<circle cx="420.7" cy="195.7" r="4.2" fill="#b06a3c" stroke="#fbf6ea" stroke-width="1.2"/>
+<circle cx="441.5" cy="187.3" r="4.2" fill="#b06a3c" stroke="#fbf6ea" stroke-width="1.2"/>
+<text x="441.5" y="178.3" font-size="10.5" fill="#2e3a3c" text-anchor="middle">13 步</text>
+<circle cx="462.4" cy="187.3" r="4.2" fill="#b06a3c" stroke="#fbf6ea" stroke-width="1.2"/>
+<circle cx="483.2" cy="178.9" r="4.2" fill="#b06a3c" stroke="#fbf6ea" stroke-width="1.2"/>
+<circle cx="504.0" cy="170.4" r="4.2" fill="#b06a3c" stroke="#fbf6ea" stroke-width="1.2"/>
+<circle cx="524.8" cy="170.4" r="4.2" fill="#b06a3c" stroke="#fbf6ea" stroke-width="1.2"/>
+<circle cx="545.6" cy="162.0" r="4.2" fill="#a8401c" stroke="#fbf6ea" stroke-width="1.2"/>
+<circle cx="566.5" cy="162.0" r="4.2" fill="#a8401c" stroke="#fbf6ea" stroke-width="1.2"/>
+<circle cx="587.3" cy="153.6" r="4.2" fill="#a8401c" stroke="#fbf6ea" stroke-width="1.2"/>
+<circle cx="608.1" cy="145.1" r="4.2" fill="#a8401c" stroke="#fbf6ea" stroke-width="1.2"/>
+<circle cx="628.9" cy="136.7" r="4.2" fill="#a8401c" stroke="#fbf6ea" stroke-width="1.2"/>
+<circle cx="649.7" cy="136.7" r="4.2" fill="#a8401c" stroke="#fbf6ea" stroke-width="1.2"/>
+<circle cx="670.5" cy="136.7" r="4.2" fill="#a8401c" stroke="#fbf6ea" stroke-width="1.2"/>
+<circle cx="691.4" cy="119.9" r="4.2" fill="#a8401c" stroke="#fbf6ea" stroke-width="1.2"/>
+<circle cx="712.2" cy="119.9" r="4.2" fill="#a8401c" stroke="#fbf6ea" stroke-width="1.2"/>
+<circle cx="733.0" cy="111.4" r="4.2" fill="#a8401c" stroke="#fbf6ea" stroke-width="1.2"/>
+<circle cx="753.8" cy="111.4" r="4.2" fill="#a8401c" stroke="#fbf6ea" stroke-width="1.2"/>
+<circle cx="774.6" cy="111.4" r="4.2" fill="#a8401c" stroke="#fbf6ea" stroke-width="1.2"/>
+<circle cx="795.5" cy="94.6" r="4.2" fill="#a8401c" stroke="#fbf6ea" stroke-width="1.2"/>
+<circle cx="816.3" cy="94.6" r="4.2" fill="#a8401c" stroke="#fbf6ea" stroke-width="1.2"/>
+<circle cx="837.1" cy="86.1" r="4.2" fill="#a8401c" stroke="#fbf6ea" stroke-width="1.2"/>
+<circle cx="857.9" cy="86.1" r="4.2" fill="#a8401c" stroke="#fbf6ea" stroke-width="1.2"/>
+<text x="857.9" y="77.1" font-size="10.5" fill="#2e3a3c" text-anchor="middle">25 步</text>
+<circle cx="878.7" cy="77.7" r="4.2" fill="#a8401c" stroke="#fbf6ea" stroke-width="1.2"/>
+<circle cx="899.5" cy="69.3" r="4.2" fill="#a8401c" stroke="#fbf6ea" stroke-width="1.2"/>
+<circle cx="920.4" cy="60.9" r="4.2" fill="#a8401c" stroke="#fbf6ea" stroke-width="1.2"/>
+<circle cx="941.2" cy="60.9" r="4.2" fill="#a8401c" stroke="#fbf6ea" stroke-width="1.2"/>
+<circle cx="962.0" cy="60.9" r="4.2" fill="#a8401c" stroke="#fbf6ea" stroke-width="1.2"/>
+<text x="962.0" y="51.9" font-size="10.5" fill="#2e3a3c" text-anchor="middle">28 步</text>
+<text x="170.9" y="38" font-size="9.5" fill="#a8401c" text-anchor="middle">▼坎</text>
+<text x="441.5" y="38" font-size="9.5" fill="#a8401c" text-anchor="middle">▼坎</text>
+<text x="857.9" y="38" font-size="9.5" fill="#a8401c" text-anchor="middle">▼坎</text>
+<text x="46" y="16" font-size="10.5" fill="#5f6d6e">● 1 灯　● 2 灯　● 3 灯　● 4 灯</text>
+<text x="962" y="16" font-size="10.5" fill="#5f6d6e" text-anchor="end">盘面 5×7 起，最长 13×13</text>
+</svg></div>
+
+<h2>关卡明细<span>盘面 × 火盆数 × 最短步数，逐关递增（允许持平，不允许下降）</span></h2>
+<div class="tabs">
+  <table><tr><th>关</th><th>盘面</th><th>灯</th><th>最短</th></tr><tr><td>01</td><td>5×7</td><td>1</td><td><b>3</b></td></tr>
+<tr><td>02</td><td>5×7</td><td>1</td><td><b>4</b></td></tr>
+<tr><td>03</td><td>5×7</td><td>1</td><td><b>4</b></td></tr>
+<tr><td>04</td><td>7×9</td><td>2</td><td><b>5</b></td></tr>
+<tr><td>05</td><td>7×9</td><td>2</td><td><b>5</b></td></tr>
+<tr><td>06</td><td>7×9</td><td>2</td><td><b>6</b></td></tr>
+<tr class="cy"><td>07</td><td>7×9</td><td>2</td><td><b>6</b></td></tr>
+<tr><td>08</td><td>7×9</td><td>2</td><td><b>7</b></td></tr>
+<tr><td>09</td><td>9×11</td><td>3</td><td><b>7</b></td></tr>
+<tr><td>10</td><td>9×11</td><td>3</td><td><b>8</b></td></tr>
+<tr><td>11</td><td>9×11</td><td>3</td><td><b>8</b></td></tr>
+<tr><td>12</td><td>9×11</td><td>3</td><td><b>9</b></td></tr>
+<tr><td>13</td><td>9×11</td><td>3</td><td><b>9</b></td></tr>
+<tr><td>14</td><td>9×11</td><td>3</td><td><b>10</b></td></tr>
+<tr><td>15</td><td>9×11</td><td>3</td><td><b>10</b></td></tr></table>
+  <table><tr><th>关</th><th>盘面</th><th>灯</th><th>最短</th></tr><tr><td>16</td><td>9×11</td><td>3</td><td><b>11</b></td></tr>
+<tr><td>17</td><td>9×11</td><td>3</td><td><b>11</b></td></tr>
+<tr><td>18</td><td>9×11</td><td>3</td><td><b>12</b></td></tr>
+<tr><td>19</td><td>9×11</td><td>3</td><td><b>12</b></td></tr>
+<tr class="cy"><td>20</td><td>9×11</td><td>3</td><td><b>13</b></td></tr>
+<tr><td>21</td><td>9×11</td><td>3</td><td><b>13</b></td></tr>
+<tr><td>22</td><td>9×11</td><td>3</td><td><b>14</b></td></tr>
+<tr><td>23</td><td>9×11</td><td>3</td><td><b>15</b></td></tr>
+<tr><td>24</td><td>9×11</td><td>3</td><td><b>15</b></td></tr>
+<tr><td>25</td><td>11×13</td><td>4</td><td><b>16</b></td></tr>
+<tr><td>26</td><td>11×13</td><td>4</td><td><b>16</b></td></tr>
+<tr><td>27</td><td>11×13</td><td>4</td><td><b>17</b></td></tr>
+<tr><td>28</td><td>11×13</td><td>4</td><td><b>18</b></td></tr>
+<tr><td>29</td><td>11×13</td><td>4</td><td><b>19</b></td></tr>
+<tr><td>30</td><td>11×13</td><td>4</td><td><b>19</b></td></tr></table>
+  <table><tr><th>关</th><th>盘面</th><th>灯</th><th>最短</th></tr><tr><td>31</td><td>11×13</td><td>4</td><td><b>19</b></td></tr>
+<tr><td>32</td><td>11×13</td><td>4</td><td><b>21</b></td></tr>
+<tr><td>33</td><td>11×13</td><td>4</td><td><b>21</b></td></tr>
+<tr><td>34</td><td>11×13</td><td>4</td><td><b>22</b></td></tr>
+<tr><td>35</td><td>11×13</td><td>4</td><td><b>22</b></td></tr>
+<tr><td>36</td><td>11×13</td><td>4</td><td><b>22</b></td></tr>
+<tr><td>37</td><td>11×13</td><td>4</td><td><b>24</b></td></tr>
+<tr><td>38</td><td>11×13</td><td>4</td><td><b>24</b></td></tr>
+<tr><td>39</td><td>11×13</td><td>4</td><td><b>25</b></td></tr>
+<tr class="cy"><td>40</td><td>11×13</td><td>4</td><td><b>25</b></td></tr>
+<tr><td>41</td><td>11×13</td><td>4</td><td><b>26</b></td></tr>
+<tr><td>42</td><td>11×13</td><td>4</td><td><b>27</b></td></tr>
+<tr><td>43</td><td>13×13</td><td>4</td><td><b>28</b></td></tr>
+<tr><td>44</td><td>13×13</td><td>4</td><td><b>28</b></td></tr>
+<tr><td>45</td><td>13×13</td><td>4</td><td><b>28</b></td></tr></table>
+</div>
+
+<h2>名字候选<span>备案要求：名称要与玩法内容相关；个人主体提交后不可改</span></h2>
+<div class="names">
+  <div class="nm pick"><span class="tag">已定</span><h3>滑到停</h3>
+    <p>三个字，动作加结果，就是玩法本身。</p>
+    <div class="why">与玩法关联最强、小屏排版最省字；公开渠道检索无同名游戏。</div></div>
+  <div class="nm"><h3>点灯滑行</h3>
+    <p>把两个核心机制都说全了。</p>
+    <div class="why">过审最稳；偏解释性，少了点“想点开”的钩子。</div></div>
+  <div class="nm"><h3>冰面漂移</h3>
+    <p>有画面感，像惯性题材。</p>
+    <div class="why">好听，但读不出点灯机制，容易被当成竞速。</div></div>
+  <div class="nm"><h3>别踩黑冰</h3>
+    <p>“黑冰”是真实路况里最滑最险的一段。</p>
+    <div class="why">有紧张感与悬念；需要副标题解释玩法。</div></div>
+  <div class="nm"><h3>一滑到底</h3>
+    <p>原定名，已弃用。</p>
+    <div class="why">与上海创巴科技的微信小游戏《一滑到底》同名同品类，有重名拦截与商标风险。</div></div>
+</div>
+<div class="note">主名定为 <i>《滑到停》</i>，备案简介写“滑动解谜：冰面滑行、点亮火盆、开启出口”，名称与内容咬得住。
+上架前仍要在小游戏后台搜一遍同名——名称一旦通过审核不可修改。</div>
+
+<div class="ft"><span>play/index.html · 自检 pass=45 fail=0 · DROPS=0</span><span>关卡固化为配方，运行时零搜索、秒开</span></div>
+</body></html>

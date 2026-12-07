@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>滑到停 · 爆款对标与改造</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#f6f0e3;color:#2e3a3c;font-family:"Microsoft YaHei","PingFang SC",sans-serif;padding:36px 42px 30px;width:1080px}
+  .hd{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:1.5px solid #2e3a3c;padding-bottom:11px}
+  .hd h1{font-size:25px;font-weight:600;letter-spacing:2px}
+  .hd .sub{font-size:12px;color:#7b8886;letter-spacing:.5px}
+  h2{font-size:13.5px;font-weight:600;letter-spacing:2px;color:#a8401c;margin:24px 0 11px}
+  h2 span{color:#9aa5a3;font-weight:400;letter-spacing:0;margin-left:8px;font-size:11.5px}
+
+  .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1.2px solid #cfc6b2;border-radius:3px;overflow:hidden;background:#fbf6ea}
+  .fact{padding:10px 13px;border-right:1px solid #dfd6c2}
+  .fact:last-child{border-right:0}
+  .fact b{display:block;font-size:19px;color:#a8401c;font-weight:600;letter-spacing:0}
+  .fact span{font-size:11.5px;color:#5f6d6e;line-height:1.5;display:block;margin-top:3px}
+
+  .reasons{display:grid;grid-template-columns:repeat(5,1fr);gap:9px}
+  .rs{border:1.3px solid #2e3a3c;border-radius:3px;padding:11px 11px 12px;background:#fbf6ea;position:relative;display:flex;flex-direction:column}
+  .rs .n{position:absolute;top:-8px;left:10px;background:#a8401c;color:#fbf6ea;font-size:10.5px;padding:1px 6px;border-radius:2px;letter-spacing:1px}
+  .rs h3{font-size:13px;font-weight:600;margin:5px 0 6px;line-height:1.4}
+  .rs p{font-size:11px;color:#5f6d6e;line-height:1.62;flex:1}
+  .rs .ev{font-size:10.5px;color:#8d9895;border-top:1px dashed #d5cbb6;padding-top:6px;margin-top:7px;line-height:1.5}
+
+  table{width:100%;border-collapse:collapse;font-size:12px}
+  th,td{padding:8px 9px;border-bottom:1px solid #ded5c1;vertical-align:top;line-height:1.55}
+  th{font-size:11px;color:#7b8886;font-weight:600;letter-spacing:1px;border-bottom:1.2px solid #b9ae97;text-align:left}
+  td.dim{width:118px;font-weight:600;color:#3a4849}
+  td.bad{color:#a8401c}
+  td.good{color:#4a6b5e}
+  tr.gap td.dim{background:#f4ece9}
+
+  .todo{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}
+  .k{border:1px solid #cfc6b2;border-left:3px solid #a8401c;border-radius:2px;padding:11px 13px;background:#fbf6ea}
+  .k b{font-size:12.5px;display:block;margin-bottom:5px}
+  .k b i{font-style:normal;color:#a8401c;margin-right:5px;font-family:Consolas,monospace}
+  .k > span{font-size:11px;color:#5f6d6e;line-height:1.66;display:block}
+  .k .num{color:#a8401c;font-weight:600;display:inline}
+
+  .ft{margin-top:20px;border-top:1px solid #d8cfbb;padding-top:9px;font-size:10.5px;color:#9aa5a3;display:flex;justify-content:space-between}
+</style>
+</head>
+<body>
+
+<div class="hd">
+  <h1>滑到停 · 对着爆款照一次 X 光</h1>
+  <div class="sub">2026 年 12 月微信小游戏榜单实测 · 人气榜 / 畅销榜</div>
+</div>
+
+<h2>先看牌桌<span>这些数字决定了「什么样的游戏能活」</span></h2>
+<div class="facts">
+  <div class="fact"><b>25%</b><span>畅销榜 Top100 每月换血率，新品普遍高开低走</span></div>
+  <div class="fact"><b>&lt;0.1%</b><span>《羊了个羊》第二关通关率——难度反差本身就是话题</span></div>
+  <div class="fact"><b>1.5 亿</b><span>羊了个羊 DAU 峰值，靠的是分享与地区排名</span></div>
+  <div class="fact"><b>第 1 名</b><span>人气榜首仍是《羊了个羊：星球》，纯单机解谜走广告能赢</span></div>
+</div>
+
+<h2>它们到底靠什么留住人<span>五条，缺一条就掉一个量级</span></h2>
+<div class="reasons">
+  <div class="rs"><div class="n">01</div><h3>每天都能重来一次</h3>
+    <p>内容一次消耗完就死。每日重置 = 永远有新的关卡、新的排名、新的「今天试试」。</p>
+    <div class="ev">羊了个羊四年还在榜，业内公认主因是每日重置</div></div>
+  <div class="rs"><div class="n">02</div><h3>输得起，30 秒再来</h3>
+    <p>失败必须廉价。死了立刻能重开、能撤回，玩家的挫败感不会转化成卸载。</p>
+    <div class="ev">榜单前列普遍 30-60 秒一局，容错极高</div></div>
+  <div class="rs"><div class="n">03</div><h3>有个人可以比</h3>
+    <p>地区榜、好友步数、通关人数。社交不是聊天，是「我比你早过」这种轻比较。</p>
+    <div class="ev">羊了个羊靠地区羊群排名完成第一波裂变</div></div>
+  <div class="rs"><div class="n">04</div><h3>通关之后还有事做</h3>
+    <p>建造、收集、皮肤。《星球》加入了星球建造和组队——单局之外的长期目标。</p>
+    <div class="ev">续作靠元系统摆脱「玩穿即删」</div></div>
+  <div class="rs"><div class="n">05</div><h3>有个能记住的脸</h3>
+    <p>羊、大鹅、小人。手绘风格要落在一个具体角色上，才可能被截图传播。</p>
+    <div class="ev">人气榜前列几乎人人有 IP 形象</div></div>
+</div>
+
+<h2>滑到停体检表<span>左边是爆款的做法，右边是现在的问题</span></h2>
+<table>
+  <tr><th style="width:118px">维度</th><th style="width:300px">爆款怎么做</th><th>滑到停现在</th></tr>
+  <tr class="gap"><td class="dim">内容量</td><td class="good">程序生成 / 每日刷新，理论上无限</td><td class="bad">15 张手工关卡，你已经通关 15/15 —— 游戏结束了</td></tr>
+  <tr><td class="dim">复访理由</td><td class="good">每日一关、赛季、排行榜</td><td class="bad">没有。今天打开和昨天打开完全一样</td></tr>
+  <tr class="gap"><td class="dim">失败成本</td><td class="good">死了 1 秒重开，还能撤回一步</td><td class="bad">死局只能从头来过，且没有「买回一步」的出口</td></tr>
+  <tr><td class="dim">社交</td><td class="good">地区榜、好友对比、分享图</td><td class="bad">完全单机，一颗星都带不出去</td></tr>
+  <tr class="gap"><td class="dim">元进度</td><td class="good">星星变货币，解锁建造 / 皮肤</td><td class="bad">星星只是装饰，三颗星和一颗星没有区别</td></tr>
+  <tr><td class="dim">记忆点</td><td class="good">羊、大鹅、收纳箱</td><td class="bad">有手绘质感，但没有角色、没有一句台词</td></tr>
+  <tr class="gap"><td class="dim">难度曲线</td><td class="good">前 3 关送，第 4 关突然陡，制造「我就不信」</td><td class="bad">2→20 步匀速爬升，全程温和，没有那个「坎」</td></tr>
+</table>
+
+<h2>按这个顺序改<span>P0 不做，后面全是白干</span></h2>
+<div class="todo">
+  <div class="k"><b><i>P0</i>把 15 关变成无限关</b>
+    <span>关卡生成器已经验证过（成功率 80%，最短解均值 10 步），搬到 JS 里按种子生成：<span class="num">每天一个固定种子</span>= 每日一关，任何人同一天同一张图。内容量问题一次性消失。</span></div>
+  <div class="k"><b><i>P0</i>星星变成钱</b>
+    <span>累计星星解锁章节与滑冰小人皮肤（手绘一张 6 个造型即可）。<span class="num">每 10 星解锁一格</span>，让人有理由回头打三星。</span></div>
+  <div class="k"><b><i>P0</i>给死局一个出口</b>
+    <span>每局免费回溯 1 次，第 2 次起看广告。<span class="num">死局从「失败」改成「消耗」</span>——这是留存和广告位同时解决的问题。</span></div>
+  <div class="k"><b><i>P1</i>加一张能发出去的成绩图</b>
+    <span>过关后生成「第 37 关 · 我用了 12 步 · 最少 10 步」的竖版手绘卡片，带二维码。<span class="num">分享是唯一的免费流量</span>。</span></div>
+  <div class="k"><b><i>P1</i>造一个坎</b>
+    <span>把第 7、20、40 关设为「坎关」，最短解比前后关多 6 步以上。榜单证明：被卡住的人会去搜索、会截图吐槽，这是免费的传播。</span></div>
+  <div class="k"><b><i>P1</i>给个角色</b>
+    <span>一个手绘小人站在冰面上，每次死局说一句话（「这条路我走过，断了。」）。<span class="num">一张立绘 + 12 句台词</span>，成本极低，但它是这个游戏的脸。</span></div>
+</div>
+
+<div class="ft">
+  <span>数据来源：微信小游戏官方人气榜 / 畅玩榜（2026-12）、GameLook 11 月畅销榜 Top100、羊了个羊公开报道</span>
+  <span>榜单变化很快，结论看趋势不看名次</span>
+</div>
+
+</body>
+</html>

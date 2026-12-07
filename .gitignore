@@ -1,0 +1,43 @@
+# ===== 一次性补丁 / 生成脚本（历史已经被 git 记录，不再需要手工补丁）=====
+_apply_*.py
+_mk*.py
+_mkprobe.py
+_mk_*.py
+_pwa.py
+_iconslim.py
+_del_skin_desc.py
+_benchfix.py
+_attach2.bin
+_rename*.py
+_ascii*.py
+_mk_rn_st*.py
+
+# ===== 试玩版目录下的历史补丁脚本与诊断副本 =====
+play/_*.py
+play/_*.js
+play/_diag.html
+play/_selftest.html
+play/_report_tpl.html
+
+# ===== 临时测试副本 / 探针页 =====
+_t_*.html
+_probe*.html
+
+# ===== 关卡搜索的中间输出 =====
+*.txt
+v*_dbg.py
+v*_diag.py
+
+# ===== 截图、草稿、白板图 =====
+_shots/
+draft_*_folder/
+wb*.jpg
+
+# ===== 部署副本（由 _serve.py 从 试玩版/ 生成）=====
+web/
+
+# ===== 备份与系统垃圾 =====
+_备份_*.html
+Thumbs.db
+desktop.ini
+.DS_Store
