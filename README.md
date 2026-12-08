@@ -75,6 +75,6 @@ levels_p0.json / levels_v2.json
 
 ## License
 
-Copyright (c) 2026 eric xia. The code, the SVG artwork, the level layouts, the text and the background music in this repository are released under the **Creative Commons Attribution-NonCommercial 4.0 International License (CC BY-NC 4.0)** — see [LICENSE](LICENSE) for the full text.
+MIT — see [LICENSE](LICENSE). Copyright (c) 2026 eric xia.
 
-In short: play it, copy it, repost it, remix it, as long as you credit "eric xia — SlideStop", keep a link to the license, and do not use it commercially. Selling it, bundling it into a paid product, or using the artwork in advertising needs permission first.
+You can use, copy, modify, merge, publish, distribute, sublicense and sell copies of this project, including commercially, as long as the copyright notice and the license text stay with it. The project is provided as-is, without warranty.
